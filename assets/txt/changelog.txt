@@ -5,6 +5,47 @@ DC Engine - Changelog
 2026
 ================================================================================
 
+v2.1.3 [04.12.2026]
+--------------------------------------------------------------------------------
+* Update signatures: amazon_aws, amazon_cloudfront, apple, cdn77,
+  china_telecom, ddos_guard, digital_ocean, facebook, gcore, github,
+  hetzner, icloud_private_relay, linode, meta, ms365, ms_azure,
+  ms_exchange, netflix, ngenix, ovh, qrator, roblox, selectel,
+  starlink, teamviewer, tor, vkontakte, vultr, wangsu, zenlayer,
+  zoom
+* Fix QUIC cache configuration reading
+* Protocol path bug fixes
+* Protocol path building optimizations
+* Max domain matching tag count is extended to 16
+* Fix google_meet classification: restore expression usage
+* STUN new fields extraction: username, password, realm, nonce
+* STUN realm domains matching
+* STUN cache extension
+* Protection against falling to payload protocol for STUN sessions
+* Extend benchmark tests with STUN cache sessions
+* Fix STUN offload mechanism: check STUN in no offload protocol list before
+  offload the session
+* Fix bug of early offloading STUN session
+* Assign DTLS reassembler for STUN sessions
+* IPv4 TCP Segmentation Offload (TSO) / Generic Segmentation Offload (GSO)
+  processing; Ignore ipv4 total length zero and use the rest data length
+* Fix bug of adding new protocol patterns: passing std::string_view as
+  an pattern argument
+* Change tag ids for: ms_exchange, ms_sharepoint, ms_azure, ms_teams, webrtc
+* LayerFabric free pattern search bug fix: char/uint8_t comparison
+* Extend flow_timeout to 60 seconds for better STUB session classification
+* Fix RTP/SRTP layer pool bug: invalid layer pool storing after
+  RTP -> SRTP reclassification
+* Fix getIpV4addresses function: incorrect applying isBigEndian flag
+* Update documentation: dns_cache, extensions and expression processing logic
+* Fix no offload protocols configuration reading: reset default protocols before
+  setup protocols from configuration file
+* Modify custom memory allocation logic
+  * Fix race condition bug
+  * Avoid runtime hook
+  * Ignore delete nullptr
+  * Add out of memory handler
+
 v2.1.2 [17.11.2026]
 --------------------------------------------------------------------------------
 * Add daily service signature update changelog
