@@ -1,8 +1,8 @@
 ================================================================================
                                    DC Engine
                               Technical Reference
-                             Version v2.1.4+69459bb
-                                   04.12.2026
+                             Version v2.1.5+8f32ce3
+                                   18.12.2026
 ================================================================================
 
 Table of Contents
@@ -107,7 +107,7 @@ Table of Contents
 ────────────────────────────────────────────────────────────────────────────────
 
    product  : dc engine
-   release  : v2.1.4+69459bb
+   release  : v2.1.5+8f32ce3
 
    dependencies
 
@@ -130,13 +130,13 @@ Table of Contents
    classifier tags                            1,090
    no-offload protocols                           6
    domains                                    6,926
-   ipv4 cidr entries                        124,969
-   ipv6 cidr entries                        274,987
+   ipv4 cidr entries                        123,565
+   ipv6 cidr entries                        270,118
    ipv4 socket entries                            0
    ipv6 socket entries                            0
-   dns cache tags                                 1
-   tls cache tags                                 0
-   quic cache tags                                1
+   dns cache tags                                50
+   tls cache tags                                50
+   quic cache tags                               50
    longest domain path                            7
    session storage elements                       0
 
@@ -11794,16 +11794,6 @@ Table of Contents
                                                         quic_cache (8),
                                                         stun_cache (9).
 
-   sip_cache
-      The extension extracts additional information from SIP session and then
-      classifies the child RTP/SRTP and RTCP/SRTCP flows assigning them tags
-      of parent session.
-
-      field                          type               description
-      ------------------------------ ------------------ -----------
-      is_processed                   uint8              The extension function
-                                                        calling flag.
-
    rtc_media
       The extension classifies media type of the session based on
       STUN/DTLS/RTP protocols: audio/video
@@ -20454,8 +20444,8 @@ Table of Contents
    operating system
 
       .uname -a
-      Linux sl-dev-2 7.0.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC Fri Nov  6
-      02:38:04 UTC 2026 x86_64 GNU/Linux
+      Linux sl-dev.us-central1-f.c.slinkin-tech.internal 7.3.0-1008-gcp
+      #8-Ubuntu SMP PREEMPT Wed Dec  2 11:41:49 UTC 2026 x86_64 GNU/Linux
 
    hardware
 
@@ -20463,40 +20453,48 @@ Table of Contents
       CPU CORE SOCKET NODE ONLINE
         0    0      0    0    yes
         1    1      0    0    yes
+        2    0      0    0    yes
+        3    1      0    0    yes
       
       lscpu
       Architecture:                            x86_64
       CPU op-mode(s):                          32-bit, 64-bit
-      Address sizes:                           40 bits physical, 48 bits virtual
+      Address sizes:                           52 bits physical, 57 bits virtual
       Byte Order:                              Little Endian
-      CPU(s):                                  2
-      On-line CPU(s) list:                     0,1
-      Vendor ID:                               AuthenticAMD
-      Model name:                              AMD EPYC-Rome Processor
-      CPU family:                              23
-      Model:                                   49
-      Thread(s) per core:                      1
+      CPU(s):                                  4
+      On-line CPU(s) list:                     0-3
+      Vendor ID:                               GenuineIntel
+      Model name:                              INTEL(R) XEON(R) PLATINUM 8581C
+      CPU @ 2.30GHz
+      CPU family:                              6
+      Model:                                   207
+      Thread(s) per core:                      2
       Core(s) per socket:                      2
       Socket(s):                               1
-      Stepping:                                0
-      BogoMIPS:                                8983.05
+      Stepping:                                2
+      Microcode version:                       0xffffffff
+      BogoMIPS:                                4600.00
       Flags:                                   fpu vme de pse tsc msr pae mce
-      cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht
-      syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology
-      cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 sse4_1
-      sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm
-      cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw
-      perfctr_core ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 rdseed adx
-      smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 clzero xsaveerptr
-      wbnoinvd arat umip rdpid
+      cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht
+      syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology
+      nonstop_tsc cpuid tsc_known_freq pni pclmulqdq monitor ssse3 fma cx16
+      pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand
+      hypervisor lahf_lm abm 3dnowprefetch ssbd ibrs ibpb stibp ibrs_enhanced
+      fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm avx512f
+      avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni
+      avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16
+      wbnoinvd arat avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq
+      avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid cldemote movdiri
+      movdir64b fsrm md_clear serialize tsxldtrk amx_bf16 avx512_fp16 amx_tile
+      amx_int8 arch_capabilities
       Hypervisor vendor:                       KVM
       Virtualization type:                     full
-      L1d cache:                               128 KiB (2 instances)
-      L1i cache:                               128 KiB (2 instances)
-      L2 cache:                                1 MiB (2 instances)
-      L3 cache:                                32 MiB (2 instances)
+      L1d cache:                               96 KiB (2 instances)
+      L1i cache:                               64 KiB (2 instances)
+      L2 cache:                                4 MiB (2 instances)
+      L3 cache:                                260 MiB (1 instance)
       NUMA node(s):                            1
-      NUMA node0 CPU(s):                       0,1
+      NUMA node0 CPU(s):                       0-3
       Vulnerability Gather data sampling:      Not affected
       Vulnerability Ghostwrite:                Not affected
       Vulnerability Indirect target selection: Not affected
@@ -20507,15 +20505,14 @@ Table of Contents
       Vulnerability Mmio stale data:           Not affected
       Vulnerability Old microcode:             Not affected
       Vulnerability Reg file data sampling:    Not affected
-      Vulnerability Retbleed:                  Mitigation; untrained return
-      thunk; SMT disabled
-      Vulnerability Spec rstack overflow:      Mitigation; SMT disabled
-      Vulnerability Spec store bypass:         Vulnerable
+      Vulnerability Retbleed:                  Not affected
+      Vulnerability Spec rstack overflow:      Not affected
+      Vulnerability Spec store bypass:         Mitigation; Speculative Store
+      Bypass disabled via prctl
       Vulnerability Spectre v1:                Mitigation; usercopy/swapgs
       barriers and __user pointer sanitization
-      Vulnerability Spectre v2:                Mitigation; Retpolines; IBPB
-      conditional; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI
-      Not affected
+      Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic
+      IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S
       Vulnerability Srbds:                     Not affected
       Vulnerability Tsa:                       Not affected
       Vulnerability Tsx async abort:           Not affected
@@ -20523,45 +20520,57 @@ Table of Contents
       
       hwinfo --short
       cpu:
-                             AMD EPYC-Rome Processor, 4491 MHz
-                             AMD EPYC-Rome Processor, 4491 MHz
+                             INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz,
+      2300 MHz
+                             INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz,
+      2300 MHz
+                             INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz,
+      2300 MHz
+                             INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz,
+      2300 MHz
       keyboard:
-        /dev/input/event1    AT Translated Set 2 keyboard
+        /dev/input/event2    AT Translated Set 2 keyboard
         /dev/ttyS0           serial console
       mouse:
-        /dev/input/mice      Adomax QEMU USB Tablet
-        /dev/input/mice      VirtualPS/2 VMware VMMouse
-        /dev/input/mice      VirtualPS/2 VMware VMMouse
-      graphics card:
-                             VGA compatible controller
+        /dev/input/mice      ImExPS/2 Generic Explorer Mouse
       storage:
-                             Floppy disk controller
-                             Red Hat Virtio SCSI
-                             Red Hat Qemu virtual machine
-                             Virtio Storage 0
+                             Google Non-Volatile memory controller
       network:
-        eth0                 Virtio Ethernet Card 0
+        ens3                 Google Compute Engine Virtual Ethernet [gVNIC]
       network interface:
-        eth0                 Ethernet network interface
         lo                   Loopback network interface
+        ens3                 Ethernet network interface
       disk:
-        /dev/sda             QEMU HARDDISK
-        /dev/vda             Disk
+        /dev/nvme0n1         Google Disk
       partition:
-        /dev/sda1            Partition
-        /dev/sda13           Partition
-        /dev/sda14           Partition
-        /dev/sda15           Partition
-      usb controller:
-                             Red Hat QEMU Virtual Machine
+        /dev/nvme0n1p1       Partition
+        /dev/nvme0n1p13      Partition
+        /dev/nvme0n1p14      Partition
+        /dev/nvme0n1p15      Partition
       bios:
                              BIOS
       bridge:
+                             Google PCI bridge
+                             Google PCI bridge
+                             Google PCI bridge
+                             Google PCI bridge
+                             Intel 82371AB/EB/MB PIIX4 ISA
+                             Google PCI bridge
+                             Google PCI bridge
+                             Google PCI bridge
+                             Google PCI bridge
+                             Google PCI bridge
+                             Google PCI bridge
                              Red Hat Qemu virtual machine
-                             Red Hat Qemu virtual machine
-                             Red Hat Qemu virtual machine
-      hub:
-                             Linux Foundation 1.1 root hub
+                             Intel 82371AB/EB/MB PIIX4 ACPI
+                             Google PCI bridge
+                             Google PCI bridge
+                             Google PCI bridge
+                             Google PCI bridge
+                             Google PCI bridge
+                             Google PCI bridge
+                             Google PCI bridge
+                             Google PCI bridge
       memory:
                              Main Memory
       unknown:
@@ -20569,12 +20578,7 @@ Table of Contents
                              DMA controller
                              PIC
                              Keyboard controller
-                             Red Hat Virtio block device
-                             Red Hat Virtio network device
-                             Red Hat Virtio memory balloon
-                             Red Hat Virtio console
-                             Virtio Unclassified device
-                             Virtio Unclassified device
+                             Red Hat Virtio RNG
                              Virtio Unclassified device
                              Serial controller
 
@@ -20596,27 +20600,42 @@ Table of Contents
    test: traffic — no encapsulation
    ··········································································
    flow count                : 1,567,882
-   duration                  : 44 s  (44,294 ms)
+   duration                  : 65 s  (65,364 ms)
    packet count              : 40,001,472
    error traces              : 0
    critical traces           : 0
    max layer pool usage      : no measurement
-   max reassembler pool usage: 11,414
+   max reassembler pool usage: 12,406
    max flow pool usage       : 73,794
    max session pool usage    : 47,500
    max dns cache usage       : 26,670
-   max tls cache usage       : 0
+   max tls cache usage       : 9,922
    max quic cache usage      : 10,000
    max ftp cache usage       : 0
    max sip cache usage       : 0
    max stun cache usage      : 10,000
 
    engine performance
-      packets / sec  :     903,088.782  pps
-      throughput     :       2,314.036  mbps
-      throughput     :        2.314036  gbps
+      packets / sec  :     611,978.850  pps
+      throughput     :       1,568.108  mbps
+      throughput     :        1.568108  gbps
       total packets  :      40,001,472
       total bytes    :  12,812,257,188
+
+   memory
+      peak rss       :         543.568  mb
+
+      phase        allocations         frees  allocated bytes      retained
+      ---------- ------------- ------------- ---------------- -------------
+      setup          8,878,587     5,847,700    1,316,311,946     3,030,887
+      benchmark    284,245,413   283,871,262   11,827,370,058       374,151
+      flush            362,545       549,487       15,951,960      -186,942
+
+      setup     : configuration loading and packet preparation
+      benchmark : the measured packet processing loop
+      flush     : release of the remaining flows after the measurement
+      retained  : allocations minus frees within the phase; a negative
+                  value means the phase freed blocks allocated earlier
 
    top 10 tags (by bytes)
       name                              packets        bytes
@@ -20627,7 +20646,7 @@ Table of Contents
       yandex_cloud                    4,176,741 1,387,590,744
       google                          3,452,508 1,353,025,980
       apple_push_notification         4,395,003  984,738,618
-      youtube                         1,210,362  569,316,585
+      youtube                         1,597,281  711,087,675
       google_cloud                      853,206  300,011,040
       disney_plus                       386,919  267,291,582
       apple_updates                     327,393  220,037,859

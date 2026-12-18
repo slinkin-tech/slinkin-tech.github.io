@@ -5,6 +5,41 @@ DC Engine - Changelog
 2026
 ================================================================================
 
+v2.1.5 [18.12.2026]
+--------------------------------------------------------------------------------
+* Update signatures: amazon_aws, anthropic, apple, arvancloud, azion, cachefly,
+  cdn77, cdnvideo, china_telecom, digital_ocean, discord, disney_plus, facebook,
+  gcore, github, google_cloud, hetzner, icloud_private_relay, kingsoft, linode,
+  medianova, meta, ms365, netflix, ovh, qrator, roblox, scaleway, selectel,
+  starlink, teamviewer, tor, vkontakte, vultr, wangsu, webex, zenlayer
+* Fix ms_azure signatures autoupdate
+* Back to Intel architecture for benchmark tests
+* Fix TLS cache bug: zero length session id caching
+* Memory statistics reports for cli and benchmark: peak RSS,
+  allocation counts and bytes
+* Fix compilation errors of clang 21.0.0
+* Remove the overhead of custom allocation functions: the allocation path is
+  inlined into the application's operator new/delete
+* Report a compile error when custom allocation functions are registered on
+  Windows with shared libraries (DLLs), where they cannot replace operator
+  new/delete in the libraries
+* std::size_t -> size_t
+* CacheTable fixes: use-after-free read and GetTags call undefined behavior
+* Span fix: prevent compilation when creating a view of a const temporary
+  container
+* StaticArray fixes: erasing an empty range destroyed elements and element
+  removal deleted the wrong item
+* Use cstdint and cstddef headers everywhere instead of stdint.h and stddef.h
+* Code style cosmetic fixes
+* Fix STUN, QUIC cache table resetting
+* Remove SIP flow release functionality; expiration only
+* Move SIP cache to classifier
+* Fix QUIC and TLS caches to store only configured tags
+* Update configuration: configure DNS, QUIC, and TLS cache usage for the 50 most
+  popular services
+* Update configuration: configure STUN and SIP cache usage only for applicable
+  services
+
 v2.1.4 [04.12.2026]
 --------------------------------------------------------------------------------
 * Add STUN cache usage counter to specification
